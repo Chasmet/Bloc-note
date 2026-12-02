@@ -111,6 +111,7 @@ public final class PaywallActivity extends Activity implements PlayBillingContro
         stack.addView(billingState);
         stack.addView(text("Montant définitif et moyen de paiement affichés par Google Play avant confirmation.", 12, Color.rgb(171, 141, 120)));
         setContentView(scroller);
+        SafeArea.apply(this, scroller);
         updateStatus();
     }
 
