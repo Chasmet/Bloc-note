@@ -71,7 +71,7 @@
     <SearchView
         android:id="@+id/search"
         android:layout_width="match_parent"
-        android:layout_height="54dp"
+        android:layout_height="48dp"
         android:layout_marginLeft="12dp"
         android:layout_marginTop="8dp"
         android:layout_marginRight="12dp"
@@ -81,7 +81,7 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="48dp"
+        android:layout_height="52dp"
         android:orientation="horizontal"
         android:paddingLeft="8dp"
         android:paddingRight="8dp">
@@ -89,7 +89,7 @@
         <Button
             android:id="@+id/filterNotes"
             android:layout_width="0dp"
-            android:layout_height="46dp"
+            android:layout_height="48dp"
             android:layout_weight="1"
             android:minWidth="0dp"
             android:padding="0dp"
@@ -100,18 +100,18 @@
         <Button
             android:id="@+id/filterFav"
             android:layout_width="0dp"
-            android:layout_height="46dp"
+            android:layout_height="48dp"
             android:layout_weight="1"
             android:minWidth="0dp"
             android:padding="0dp"
-            android:text="★ Favoris"
+            android:text="Favoris"
             android:textAllCaps="false"
             android:textSize="13sp" />
 
         <Button
             android:id="@+id/filterArchive"
             android:layout_width="0dp"
-            android:layout_height="46dp"
+            android:layout_height="48dp"
             android:layout_weight="1"
             android:minWidth="0dp"
             android:padding="0dp"
@@ -122,7 +122,7 @@
         <Button
             android:id="@+id/filterTrash"
             android:layout_width="0dp"
-            android:layout_height="46dp"
+            android:layout_height="48dp"
             android:layout_weight="1"
             android:minWidth="0dp"
             android:padding="0dp"
@@ -166,7 +166,7 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="64dp"
+        android:layout_height="60dp"
         android:gravity="center"
         android:orientation="horizontal"
         android:padding="8dp">
@@ -177,34 +177,33 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:minWidth="0dp"
-            android:text="← RETOUR"
+            android:text="‹ Retour"
             android:textAllCaps="false" />
 
         <Button
             android:id="@+id/btnNew"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_marginLeft="8dp"
             android:layout_weight="2"
             android:minWidth="0dp"
             android:text="＋ Nouvelle note"
             android:textAllCaps="false"
             android:textStyle="bold" />
     </LinearLayout>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="65dp"
+    <LinearLayout android:layout_width="match_parent" android:layout_height="64dp"
         android:background="@drawable/bg_copper_nav" android:gravity="center"
         android:orientation="horizontal" android:paddingLeft="7dp" android:paddingRight="7dp">
-        <Button android:id="@+id/navHome" android:layout_width="0dp" android:layout_height="53dp"
-            android:layout_weight="1" android:minWidth="0dp" android:text="⌂ Accueil"
-            android:textAllCaps="false" android:textSize="13sp"/>
-        <Button android:id="@+id/navFolders" android:layout_width="0dp" android:layout_height="53dp"
-            android:layout_weight="1" android:minWidth="0dp" android:text="▣ Dossiers"
-            android:textAllCaps="false" android:textSize="13sp"/>
-        <Button android:id="@+id/navFavorites" android:layout_width="0dp" android:layout_height="53dp"
-            android:layout_weight="1" android:minWidth="0dp" android:text="☆ Favoris"
-            android:textAllCaps="false" android:textSize="13sp"/>
-        <Button android:id="@+id/navSettings" android:layout_width="0dp" android:layout_height="53dp"
-            android:layout_weight="1" android:minWidth="0dp" android:text="⚙ Réglages"
-            android:textAllCaps="false" android:textSize="13sp"/>
+        <Button android:id="@+id/navHome" android:layout_width="0dp" android:layout_height="56dp"
+            android:layout_weight="1" android:minWidth="0dp" android:padding="2dp" android:gravity="center" android:text="⌂\nAccueil"
+            android:textAllCaps="false" android:textSize="12sp"/>
+        <Button android:id="@+id/navFolders" android:layout_width="0dp" android:layout_height="56dp"
+            android:layout_weight="1" android:minWidth="0dp" android:padding="2dp" android:gravity="center" android:text="▣\nDossiers"
+            android:textAllCaps="false" android:textSize="12sp"/>
+        <Button android:id="@+id/navFavorites" android:layout_width="0dp" android:layout_height="56dp"
+            android:layout_weight="1" android:minWidth="0dp" android:padding="2dp" android:gravity="center" android:text="☆\nFavoris"
+            android:textAllCaps="false" android:textSize="12sp"/>
+        <Button android:id="@+id/navSettings" android:layout_width="0dp" android:layout_height="56dp"
+            android:layout_weight="1" android:minWidth="0dp" android:padding="2dp" android:gravity="center" android:text="⚙\nRéglages"
+            android:textAllCaps="false" android:textSize="12sp"/>
     </LinearLayout>
 </LinearLayout>

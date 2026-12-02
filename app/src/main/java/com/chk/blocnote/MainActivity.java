@@ -76,6 +76,7 @@ public class MainActivity extends Activity {
         if (prefs.getBoolean("light", false)) setTheme(R.style.AppTheme_Light);
         super.onCreate(state);
         setContentView(R.layout.activity_main);
+        SafeArea.apply(this, findViewById(R.id.mainRoot));
         db = new NoteDatabase(this);
         TrialAccess.startIfNeeded(this);
         bind();
@@ -234,8 +235,16 @@ public class MainActivity extends Activity {
         int total = db.countActiveNotes();
         int fav = db.countFavorites();
         int trash = db.countTrash();
-        stats.setText(total + " notes • " + fav + " favorites • " + trash + " dans la corbeille");
-        btnBackFolder.setEnabled(currentFolder != 0 && ("notes".equals(filter) || "folders".equals(filter)));
+        int visibleNotes = 0, visibleFolders = 0;
+        for (NoteDatabase.Item item : items) {
+            if (item.folder) visibleFolders++; else visibleNotes++;
+        }
+        stats.setText(visibleNotes + (visibleNotes == 1 ? " note" : " notes")
+                + (visibleFolders > 0 ? " • " + visibleFolders + (visibleFolders == 1 ? " dossier" : " dossiers") : ""));
+        stats.setContentDescription(stats.getText() + " affichés. Total : " + total + " notes, " + fav + " favoris, " + trash + " dans la corbeille.");
+        boolean canGoBack = currentFolder != 0 && ("notes".equals(filter) || "folders".equals(filter));
+        btnBackFolder.setEnabled(canGoBack);
+        btnBackFolder.setVisibility(canGoBack ? View.VISIBLE : View.GONE);
         filterNotes.setAlpha("notes".equals(filter) ? 1f : .52f);
         filterFav.setAlpha("fav".equals(filter) ? 1f : .52f);
         filterArchive.setAlpha("archive".equals(filter) ? 1f : .52f);
@@ -514,7 +523,7 @@ public class MainActivity extends Activity {
         if (BuildConfig.DEBUG) p.getMenu().add(0, 110, 10, "↻ Vérifier les mises à jour (test)");
         p.getMenu().add(0, 112, 11, "Politique de confidentialité");
         p.getMenu().add(0, 105, 12, "À propos");
-        p.setOnMenuItemClickListener(item -> {
+        PopupMenu.OnMenuItemClickListener action = item -> {
             int id = item.getItemId();
             if (id == 100) exportBackup();
             else if (id == 101) importBackup();
@@ -532,8 +541,13 @@ public class MainActivity extends Activity {
                     .setMessage("Bloc-notes Android natif ultra personnalisable.\n\n• couleurs par dossier et note\n• emojis personnalisés\n• mode liste / grille\n• mode compact\n• couleur principale de l'app\n• taille du texte\n• SQLite local\n• autosauvegarde\n• favoris, archive, corbeille, tags et dictée\n• export/import JSON\n\nLes données restent sur l'appareil sauf partage ou export volontaire.")
                     .setPositiveButton("OK", null).show();
             return true;
-        });
-        p.show();
+        };
+        // A scrollable dialog keeps every action accessible above system navigation.
+        String[] labels = new String[p.getMenu().size()];
+        for (int i = 0; i < labels.length; i++) labels[i] = p.getMenu().getItem(i).getTitle().toString();
+        new AlertDialog.Builder(this).setTitle("Réglages et outils")
+                .setItems(labels, (dialog, which) -> action.onMenuItemClick(p.getMenu().getItem(which)))
+                .setNegativeButton("Fermer", null).show();
     }
 
     private void toggleGridMode() {
@@ -553,7 +567,8 @@ public class MainActivity extends Activity {
 
     private void applyDisplayMode() {
         if (list == null) return;
-        list.setNumColumns(gridMode ? 2 : 1);
+        list.setNumColumns(gridMode ? GridView.AUTO_FIT : 1);
+        if (gridMode) list.setColumnWidth(Personalization.dp(this, 150));
         list.setHorizontalSpacing(Personalization.dp(this, gridMode ? 8 : 0));
         list.setVerticalSpacing(Personalization.dp(this, 8));
     }
@@ -591,6 +606,7 @@ public class MainActivity extends Activity {
                     active ? Color.rgb(79, 43, 20) : Color.rgb(25, 16, 12),
                     active ? color : Color.rgb(63, 38, 23), 15));
             nav[i].setTextColor(active ? Color.rgb(255, 181, 79) : Color.rgb(223, 205, 188));
+            nav[i].setSelected(active);
         }
     }
 

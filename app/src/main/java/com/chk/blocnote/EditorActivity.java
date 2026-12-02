@@ -74,6 +74,7 @@ public class EditorActivity extends Activity {
         if (prefs.getBoolean("light", false)) setTheme(R.style.AppTheme_Light);
         super.onCreate(state);
         setContentView(R.layout.activity_editor);
+        SafeArea.apply(this, findViewById(R.id.editorRoot));
         if (!TrialAccess.hasAccess(this)) {
             startActivity(new Intent(this, PaywallActivity.class));
             finish();
